@@ -1,0 +1,49 @@
+<!-- <h2>Create Role</h2>
+
+<form [formGroup]="roleForm" (ngSubmit)="saveRole()">
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Role Name</mat-label>
+    <input matInput formControlName="name" required />
+  </mat-form-field>
+
+  <div class="section">
+    <h3>Page Permissions</h3>
+    <div *ngFor="let page of pages">
+      <mat-checkbox
+        (change)="togglePermission('pages', page, $event)"
+        [checked]="roleForm.get('pages')?.value.includes(page)"
+      >
+        {{ page }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <div class="section">
+    <h3>Feature Permissions</h3>
+    <div *ngFor="let feature of features">
+      <mat-checkbox
+        (change)="togglePermission('features', feature, $event)"
+        [checked]="roleForm.get('features')?.value.includes(feature)"
+      >
+        {{ feature }}
+      </mat-checkbox>
+    </div>
+  </div>
+
+  <button mat-raised-button color="primary" type="submit" [disabled]="roleForm.invalid">
+    Save Role
+  </button>
+</form>
+
+<hr />
+
+<h2>Existing Roles</h2>
+
+<div *ngIf="roles.length === 0">No roles created yet.</div>
+
+<div *ngFor="let role of roles; let i = index" class="role-card">
+  <h3>{{ role.name }}</h3>
+  <p><strong>Pages:</strong> {{ role.pages?.join(', ') || 'None' }}</p>
+  <p><strong>Features:</strong> {{ role.features?.join(', ') || 'None' }}</p>
+  <button mat-button color="warn" (click)="deleteRole(i)">Delete</button>
+</div> -->

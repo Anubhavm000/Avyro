@@ -1,0 +1,20 @@
+<form [formGroup]="roleForm" (ngSubmit)="save()">
+  <label>Role Name:</label>
+  <input formControlName="name" placeholder="Role name" />
+
+  <h3>Page Permissions</h3>
+  <div formGroupName="permissions">
+    <div formGroupName="pages">
+      <label><input type="checkbox" formControlName="dashboard" /> Dashboard</label>
+      <label><input type="checkbox" formControlName="users" /> Users</label>
+    </div>
+
+    <h3>Feature Permissions</h3>
+    <div formGroupName="features">
+      <label><input type="checkbox" formControlName="editUser" /> Edit User</label>
+      <label><input type="checkbox" formControlName="deleteUser" /> Delete User</label>
+    </div>
+  </div>
+
+  <button type="submit">Save</button>
+</form>

@@ -1,0 +1,16 @@
+<mat-sidenav-container>
+  <mat-sidenav mode="side" opened>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard/users">Users</a>
+      <a mat-list-item routerLink="/dashboard/roles">Roles</a>
+      <a mat-list-item routerLink="/dashboard/logout">Logout</a>
+    </mat-nav-list>
+  </mat-sidenav>
+  
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">Dashboard</mat-toolbar>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>

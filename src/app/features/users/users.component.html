@@ -1,0 +1,22 @@
+<form [formGroup]="userForm" (ngSubmit)="saveUsers()">
+    <input formControlName="username" placeholder="Username" />
+    <input formControlName="password" placeholder="Password" type="password" />
+    <select formControlName="role" >
+        <option *ngFor="let role of roles" [value]="role">{{role}}</option>
+    </select>
+<button
+    type="submit"
+    *ngIf="editIndex !== null ? permissionService.hasFeatureAccess('editUser') : permissionService.hasFeatureAccess('addUser')"
+  >
+    {{ editIndex !== null ? 'Update' : 'Add' }} User
+  </button></form>
+
+
+<ul>
+    <li *ngFor="let user of users; let i = index">
+        {{user.username}} - {{user.role}}
+        <button *ngIf="permissionService.hasFeatureAccess('editUser')" (click)="editUser(i)">Edit</button>
+
+        <button (click)="deleteUser(i)" *ngIf="permissionService.hasFeatureAccess('deleteUser')">Delete</button>
+    </li>
+</ul>

@@ -1,0 +1,7 @@
+<mat-card *ngFor="let role of roles" class="role-card">
+  <h3>{{ role.name | titlecase }}</h3>
+  <p><strong>Pages:</strong> {{ role.permissions.pages.join(', ') }}</p>
+  <p><strong>Features:</strong> {{ role.permissions.features.join(', ') }}</p>
+</mat-card>
+
+<button mat-raised-button color="primary" *ngIf="canAdd" (click)="createRole()">Add New Role</button>
